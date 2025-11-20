@@ -1,0 +1,59 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: formations-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: expleo
+      MYSQL_USER: expleo_user
+      MYSQL_PASSWORD: expleo_pass
+    ports:
+      - "3307:3306"  # Keep this as 3307 to avoid conflicts
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - app-network  # Add this line
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: formations-backend
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306  # Internal port within Docker network
+      DB_USER: expleo_user
+      DB_PASSWORD: expleo_pass
+      DB_NAME: expleo
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    container_name: formations-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_API_URL=http://backend:3000  # For Vite
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  mysql-data:
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,104 @@
+.dashboard-kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+  justify-content: space-between;
+}
+.dashboard-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+.dashboard-kpi-card {
+  flex: 1 1 160px;
+  min-width: 160px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px 16px 12px;
+  margin: 0 4px;
+  transition: box-shadow 0.2s;
+}
+.dashboard-kpi-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+}
+.dashboard-kpi-label {
+  margin-top: 10px;
+  font-size: 1.05rem;
+  color: #7b7b9d;
+  font-weight: 500;
+}
+.dashboard-kpi-value {
+  margin-top: 6px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #2d2d4d;
+}
+
+.dashboard-top-bottom {
+  display: flex;
+  gap: 32px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 24px 32px;
+}
+.dashboard-top-bottom-list {
+  flex: 1 1 200px;
+}
+.dashboard-top-bottom-list h4 {
+  margin-bottom: 10px;
+  color: #8e44ad;
+  font-size: 1.1rem;
+}
+.dashboard-top-bottom-list ol {
+  padding-left: 18px;
+  margin: 0;
+}
+.dashboard-top-score {
+  color: #2ecc71;
+  font-weight: bold;
+  margin-left: 8px;
+}
+.dashboard-bottom-score {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.dashboard-criteria-averages {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.dashboard-criteria-average {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .dashboard-kpi-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dashboard-top-bottom {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 8px;
+  }
+  .dashboard-kpi-card {
+    margin: 0 0 8px 0;
+  }
+  .dashboard-criteria-averages {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
